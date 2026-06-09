@@ -1,20 +1,18 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import { ThemeProvider } from '@/components/providers/theme-provider'
-import { Toaster } from '@/components/ui/toaster'
+import { Sora, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
+const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
 
 export const metadata: Metadata = {
-  title: 'StudySync AI — Révise plus intelligemment',
+  title: 'LeadBrothers — Agence SMMA | Transformez vos clics en clients',
   description:
-    'Transformez vos cours en flashcards interactives grâce à l\'IA. Répétition espacée, mode révision Tinder et suivi de progression.',
-  keywords: ['flashcards', 'révision', 'IA', 'étudiant', 'apprentissage', 'StudySync'],
-  authors: [{ name: 'StudySync AI' }],
+    "LeadBrothers est l'agence de marketing digital qui génère des leads qualifiés pour votre entreprise. Publicité Meta & Google, funnels de conversion, automatisation IA.",
+  keywords: ['SMMA', 'agence marketing', 'génération de leads', 'publicité Meta', 'Google Ads', 'LeadBrothers'],
   openGraph: {
-    title: 'StudySync AI',
-    description: 'Transformez vos cours en espaces de révision interactifs',
+    title: 'LeadBrothers — Agence SMMA',
+    description: 'Transformez vos clics en clients. Acquisition, conversion, automatisation.',
     type: 'website',
   },
 }
@@ -25,18 +23,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-          <Toaster />
-        </ThemeProvider>
-      </body>
+    <html lang="fr" className={`${sora.variable} ${jetbrains.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   )
 }
